@@ -1,0 +1,16 @@
+import AppLogoIcon from './app-logo-icon';
+
+export default function AppLogo() {
+    return (
+        <>
+            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground shadow-sm">
+                <AppLogoIcon className="size-4 fill-current text-white" />
+            </div>
+            <div className="ml-2 grid flex-1 text-left text-sm">
+                <span className="truncate leading-none font-semibold text-sidebar-foreground">
+                    Dev Market
+                </span>
+            </div>
+        </>
+    );
+}

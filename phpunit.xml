@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_PORT" value="3306"/>
+        <env name="DB_DATABASE" value="devmarket_test"/>
+        <env name="DB_USERNAME" value="root"/>
+        <env name="DB_PASSWORD" value=""/>
+        <env name="WITHOUT_OVERLAPPING_TRANSACTIONS" value="true"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="LOG_CHANNEL" value="null"/>
+        <env name="STRIPE_KEY" value="pk_test_fake_key_for_testing"/>
+        <env name="STRIPE_SECRET" value="sk_test_fake_secret_for_testing"/>
+        <env name="STRIPE_WEBHOOK_SECRET" value="whsec_test_fake_webhook_secret"/>
+        <env name="WOMPI_ENABLED" value="false"/>
+        <env name="WOMPI_MODE" value="test"/>
+        <env name="WOMPI_PUBLIC_KEY" value="pub_test_fake_key_for_testing"/>
+        <env name="WOMPI_PRIVATE_KEY" value="prv_test_fake_key_for_testing"/>
+        <env name="WOMPI_WEBHOOK_SECRET" value="test_fake_webhook_secret"/>
+        <env name="KRNODE_ENABLED" value="true"/>
+        <env name="KRNODE_API_KEY" value="test-node-api-key-hmac-shared-secret"/>
+        <env name="KRNODE_SUPPORTED_GATEWAYS" value="stripe"/>
+    </php>
+</phpunit>

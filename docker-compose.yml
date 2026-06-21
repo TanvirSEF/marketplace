@@ -1,0 +1,69 @@
+services:
+  laravel_app:
+    build: .
+    container_name: laravel_app
+    restart: always
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+      - /var/www/vendor
+      - dev_storage_app:/var/www/storage/app
+      - dev_storage_logs:/var/www/storage/logs
+      - dev_storage_framework:/var/www/storage/framework
+    ports:
+      - '8060:8000'
+    depends_on:
+      - laravel_db
+      - laravel_redis
+    networks:
+      - app-net
+
+  laravel_worker:
+    build: .
+    container_name: laravel_worker
+    restart: always
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+      - /var/www/vendor
+      - dev_storage_app:/var/www/storage/app
+      - dev_storage_logs:/var/www/storage/logs
+      - dev_storage_framework:/var/www/storage/framework
+    command: php artisan queue:work --sleep=3 --tries=3
+    depends_on:
+      - laravel_db
+      - laravel_redis
+    networks:
+      - app-net
+
+  laravel_db:
+    image: mysql:8
+    container_name: laravel_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: laravel 
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: laravel
+    volumes:
+      - laravel_db_data:/var/lib/mysql
+    networks:
+      - app-net
+
+  laravel_redis:
+    image: redis:alpine
+    container_name: laravel_redis
+    restart: always
+    networks:
+      - app-net
+
+volumes:
+  laravel_db_data:
+  dev_storage_app:
+  dev_storage_logs:
+  dev_storage_framework:
+
+networks:
+  app-net:
+    external: true
+    name: onmi-stream-core-backend_app-net
